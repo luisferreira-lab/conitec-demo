@@ -688,3 +688,22 @@ body.high-contrast .ceaf-sex-female { background-color: #ff0 !important; }
 body.high-contrast .skip-links .skip-link:focus { background-color: #ff0 !important; color: #000 !important; }
 /* Link do relatório de novidades dentro do banner azul. */
 #search-help a { color: #fff; text-decoration: underline; text-underline-offset: 2px; display: inline-flex; align-items: center; min-height: 24px; }
+
+/* Busca agrupada por tipo */
+.result-groups-nav { margin: 0 0 1.25rem; }
+.result-groups-intro { margin: 0 0 .5rem; color: var(--muted, #4b5563); }
+.result-groups-chips { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: 0; padding: 0; }
+.result-group-chip { min-height: 36px; padding: .35rem .85rem; border: 1px solid #1351b4; border-radius: 999px; background: #fff; color: #1351b4; font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; }
+.result-group-chip:hover { background: #eef4fd; }
+.result-group-chip:focus-visible, .result-group-heading:focus-visible { outline: 3px solid #c2850c; outline-offset: 2px; }
+#search-results > li.result-group { list-style: none; margin: 0 0 2rem; padding: 0; background: none; box-shadow: none; border: 0; }
+.result-group-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem; margin: 0 0 .75rem; padding-bottom: .4rem; border-bottom: 2px solid #1351b4; font-size: 1.25rem; scroll-margin-top: 1rem; }
+.result-group-count { font-size: .9rem; font-weight: 400; color: var(--muted, #4b5563); }
+.result-group-list { margin: 0; padding: 0; }
+.result-group-list > li { margin-bottom: 1rem; }
+.result-group-list h4 { margin: .35rem 0; font-size: 1.1rem; }
+.result-group-more { margin-top: .25rem; }
+body.high-contrast .result-group-chip { background: #000 !important; color: #ff0 !important; border-color: #ff0 !important; }
+body.high-contrast .result-group-heading { border-bottom-color: #fff !important; }
+body.high-contrast .result-group-count, body.high-contrast .result-groups-intro { color: #fff !important; }
+.empty-state { color: #3f4d5a; }

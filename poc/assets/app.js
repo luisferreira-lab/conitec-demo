@@ -3143,6 +3143,177 @@ function renderCeafDashboard() {
   for (const [label, href] of sources) { const url = safeLink(href); if (!url) continue; const link = document.createElement("a"); link.href = url; link.textContent = label; link.target = "_blank"; link.rel = "noopener noreferrer"; links.append(link); }
 }
 
+// Busca agrupada por tipo (sugestão de quem testou: separar relatórios, atas, gravações, consultas e relatórios para a sociedade,
+// do mais recente para o mais antigo). A ordem dos grupos segue o pedido; os demais tipos vêm depois.
+const RESULT_GROUPS = [
+  { id: "relatorios", label: "Relatórios de recomendação" },
+  { id: "atas", label: "Atas e pautas de reunião" },
+  { id: "reunioes", label: "Reuniões e gravações" },
+  { id: "consultas", label: "Consultas públicas" },
+  { id: "sociedade", label: "Relatórios para a sociedade" },
+  { id: "portarias", label: "Portarias e decisões" },
+  { id: "tecnologias", label: "Tecnologias demandadas" },
+  { id: "protocolos", label: "Protocolos clínicos (PCDT)" },
+  { id: "noticias", label: "Notícias" },
+  { id: "medicamentos", label: "Medicamentos e CID" },
+  { id: "outros", label: "Outros documentos e páginas" },
+];
+const GROUP_PAGE = 5;
+
+function resultGroup(record) {
+  const type = String(record.type || "");
+  const titleIsDate = /^\d{2}\/\d{2}\/\d{4}/.test(String(record.title || "").trim());
+  const text = normalize(`${titleIsDate ? "" : record.title || ""} ${titleIsDate ? record.detail || "" : ""}`);
+  const url = String(record.sourceUrl || record.localPath || "").toLowerCase();
+  if (type === "Reunião" || type === "Vídeo") return "reunioes";
+  if (/^Consulta /.test(type)) return "consultas";
+  if (type === "Tecnologia demandada") return "tecnologias";
+  if (type === "Notícia") return "noticias";
+  if (type === "Medicamento/CID") return "medicamentos";
+  if (/para (a )?sociedade/.test(text) || /\/sociedade\/|resoc/.test(url)) return "sociedade";
+  if (/^Recomendação/.test(type)) return "relatorios";
+  if (/\bportaria\b|\bdecisao\b/.test(text) || /\/portaria\//.test(url)) return "portarias";
+  if (/\bata\b|\batas\b|\bpauta/.test(text)) return "atas";
+  if (/contribuic|experiencia (ou|e) opiniao|tecnico-cientifico/.test(text)) return "consultas";
+  if (/^(PCDT|Documento PCDT|DDT|Protocolo de uso|Diretriz brasileira)/.test(type) || /\bpcdt\b/.test(text)) return /relatorio/.test(text) ? "relatorios" : "protocolos";
+  if (type === "Documento" && /relatorio/.test(text)) return "relatorios";
+  return "outros";
+}
+
+function recordDateKey(record) {
+  const value = String(record.date || "");
+  const br = value.match(/(\d{2})\/(\d{2})\/(\d{4})/);
+  if (br) return br[3] + br[2] + br[1];
+  const iso = value.match(/(\d{4})-(\d{2})-(\d{2})/);
+  if (iso) return iso[1] + iso[2] + iso[3];
+  return /^\d{4}$/.test(String(record.year || "")) ? `${record.year}0000` : "";
+}
+
+function sortGroupRecords(id, records) {
+  // Reuniões: a data guardada é a da captura, então o número da reunião é o que indica a mais recente.
+  const meetingNumber = (record) => Number(String(record.title || "").match(/(\d+)\s*ª/)?.[1] || 0);
+  return records.map((record, index) => ({ record, index })).sort((a, b) =>
+    (id === "reunioes" ? meetingNumber(b.record) - meetingNumber(a.record) : 0)
+    || recordDateKey(b.record).localeCompare(recordDateKey(a.record))
+    || a.index - b.index).map(({ record }) => record);
+}
+
+function renderGroupedResults(list, explanationQuery) {
+  let nav = $("#result-groups-nav");
+  if (!nav) {
+    nav = document.createElement("nav"); nav.id = "result-groups-nav"; nav.className = "result-groups-nav";
+    nav.setAttribute("aria-label", "Resultados por tipo");
+    list.before(nav);
+  }
+  const buckets = new Map(RESULT_GROUPS.map(({ id }) => [id, []]));
+  for (const record of state.hits) buckets.get(resultGroup(record)).push(record);
+  const groups = RESULT_GROUPS.filter(({ id }) => buckets.get(id).length);
+  if (groups.length < 2) { nav.hidden = true; nav.replaceChildren(); return false; }
+  state.groupShown ||= {};
+  const intro = document.createElement("p"); intro.className = "result-groups-intro";
+  intro.textContent = "Resultados separados por tipo, do mais recente para o mais antigo. Ir para:";
+  const chips = document.createElement("ul"); chips.className = "result-groups-chips";
+  for (const group of groups) {
+    const records = sortGroupRecords(group.id, buckets.get(group.id));
+    const shown = state.groupShown[group.id] || GROUP_PAGE;
+    const headingId = `grupo-${group.id}`;
+    const chipItem = document.createElement("li");
+    const chip = document.createElement("button"); chip.type = "button"; chip.className = "result-group-chip";
+    chip.textContent = `${group.label} (${records.length.toLocaleString("pt-BR")})`;
+    chip.addEventListener("click", () => { const target = document.getElementById(headingId); target?.scrollIntoView({ block: "start" }); target?.focus({ preventScroll: true }); });
+    chipItem.append(chip); chips.append(chipItem);
+
+    const section = document.createElement("li"); section.className = "result-group";
+    const heading = document.createElement("h3"); heading.id = headingId; heading.tabIndex = -1; heading.className = "result-group-heading";
+    heading.textContent = group.label;
+    const count = document.createElement("span"); count.className = "result-group-count";
+    count.textContent = `${records.length.toLocaleString("pt-BR")} resultado${records.length === 1 ? "" : "s"}${records.length > shown ? ` · exibindo ${shown}` : ""}`;
+    heading.append(" ", count);
+    const items = document.createElement("ol"); items.className = "results-list result-group-list"; items.setAttribute("aria-labelledby", headingId);
+    records.slice(0, shown).forEach((record) => items.append(resultItem(record, explanationQuery, "h4")));
+    section.append(heading, items);
+    if (records.length > shown) {
+      const more = document.createElement("button"); more.type = "button"; more.className = "button button-secondary result-group-more";
+      const next = Math.min(10, records.length - shown);
+      more.textContent = `Mostrar mais ${next} em ${group.label}`;
+      more.addEventListener("click", () => {
+        state.groupShown[group.id] = shown + 10;
+        renderResults();
+        document.querySelectorAll(`#grupo-${group.id} ~ ol > li`)[shown]?.querySelector("a, button")?.focus();
+      });
+      section.append(more);
+    }
+    list.append(section);
+  }
+  nav.replaceChildren(intro, chips); nav.hidden = false;
+  return true;
+}
+
+function resultItem(record, explanationQuery, headingTag = "h3") {
+  if (state.view === "tecnologias" && record.type === "Tecnologia demandada") return technologyTile(record);
+  if (state.view === "recomendacoes" && record.type === "Recomendação") return recommendationTile(record);
+  if (state.view === "reunioes" && record.type === "Reunião") return meetingTile(record);
+  if (state.view === "noticias" && record.type === "Notícia" && !state.query) return newsTile(record);
+  if (state.view === "documentos" && viewTypes.documentos.includes(record.type) && !state.query) return documentTile(record);
+  const item = document.createElement("li"); item.className = "result-card";
+  const imageUrl = safeLink(record.imagePath);
+  if (imageUrl) {
+    const figure = document.createElement("figure"); figure.className = "result-image";
+    const image = document.createElement("img"); image.src = imageUrl; image.alt = record.imageAlt || ""; image.loading = "lazy"; image.decoding = "async";
+    figure.append(image); item.append(figure);
+  }
+  const meta = document.createElement("div"); meta.className = "result-meta";
+  const type = document.createElement("span"); type.className = "result-type"; type.textContent = record.type; meta.append(type);
+  for (const value of [record.year, record.date ? (record.type === "Tecnologia demandada" ? formatDateLabel(record.date) : record.date) : "", record.area].filter(Boolean)) { const span = document.createElement("span"); span.textContent = value; meta.append(span); }
+  item.append(meta);
+  if (viewTypes.documentos.includes(record.type)) {
+    const info = document.createElement("p"); info.className = "document-result-info";
+    info.textContent = `${documentFormats(record).join(", ")} · ${hasLocalDocument(record) ? "Cópia local associada" : "Referência sem cópia local nesta captura"}`;
+    item.append(info);
+  }
+  const explanation = explainMatch(record, explanationQuery);
+  if (explanation) {
+    const match = document.createElement("p");
+    match.className = "result-match";
+    match.textContent = explanation;
+    item.append(match);
+  }
+  const heading = document.createElement(headingTag);
+  const anchor = document.createElement("a");
+  anchor.href = `#registro=${encodeURIComponent(record.id)}`;
+  const titleIsDate = /^\d{2}\/\d{2}\/\d{4}$/.test(String(record.title || "").trim()) && record.detail;
+  anchor.textContent = titleIsDate ? record.detail : (record.title || "Registro sem título");
+  heading.append(anchor);
+  item.append(heading);
+  if (record.type === "Tecnologia demandada") {
+    const fields = [
+      ["Origem", record.origin], ["Data do protocolo", formatDateLabel(record.protocolDate)],
+      ["Tipo de tecnologia", record.technologyType], ["Tema da saúde", record.healthTopic],
+      ["Demandante", record.area], ["Status", record.status], ["Indicação", record.indication],
+      ["Motivo da solicitação", record.requestReason], ["Data da decisão", formatDateLabel(record.decisionDate)],
+    ].filter(([, value]) => value);
+    const details = document.createElement("dl"); details.className = "technology-result-fields";
+    for (const [label, value] of fields) { const term = document.createElement("dt"); term.textContent = label; const description = document.createElement("dd"); description.textContent = value; details.append(term, description); }
+    item.append(details);
+  } else if (record.detail && !titleIsDate) { const p = document.createElement("p"); p.textContent = record.detail; item.append(p); }
+  const actions = document.createElement("div"); actions.className = "result-actions";
+  const seenLinks = new Set();
+  for (const doc of (record.documents || []).slice(0, 5)) {
+    const officialLink = /^Abrir (?:painel|página) oficial/i.test(doc.label || "");
+    const href = safeLink(officialLink ? doc.url : doc.localPath || doc.url); if (!href) continue;
+    const linkKey = href + "|" + (doc.label || ""); if (seenLinks.has(linkKey)) continue; seenLinks.add(linkKey);
+    const a = document.createElement("a"); a.href = href; a.textContent = doc.label || "Abrir documento";
+    // Alguns registros rotulam o PDF original como "texto extraído": o rótulo segue o arquivo real.
+    const rawPdf = doc.localPath && /\.pdf/i.test(doc.localPath) && !/\.(?:txt|json)$/i.test(doc.localPath) && /^Ler texto extraído/i.test(doc.label || "");
+    if (rawPdf) { a.textContent = "Baixar PDF original"; a.setAttribute("download", ""); }
+    else if (doc.localPath && !doc.openInline && !officialLink) a.setAttribute("download", "");
+    else { a.target = "_blank"; a.rel = "noopener noreferrer"; const announcement = document.createElement("span"); announcement.className = "visually-hidden"; announcement.textContent = " (abre em nova aba)"; a.append(announcement); }
+    actions.append(a);
+  }
+  if (actions.childElementCount) item.append(actions);
+  return item;
+}
+
 function renderResults() {
   state.detailId = null;
   $("#record-detail").hidden = true;
@@ -3155,71 +3326,10 @@ function renderResults() {
     ? normalize(state.query).split(/\s+/).map((word) => correctionMap.get(word) || word).join(" ")
     : state.query;
   list.classList.toggle("technology-grid", !state.query && ["tecnologias", "recomendacoes", "reunioes", "noticias", "documentos"].includes(state.view));
-  for (const record of records) {
-    if (state.view === "tecnologias" && record.type === "Tecnologia demandada") { list.append(technologyTile(record)); continue; }
-    if (state.view === "recomendacoes" && record.type === "Recomendação") { list.append(recommendationTile(record)); continue; }
-    if (state.view === "reunioes" && record.type === "Reunião") { list.append(meetingTile(record)); continue; }
-    if (state.view === "noticias" && record.type === "Notícia" && !state.query) { list.append(newsTile(record)); continue; }
-    if (state.view === "documentos" && viewTypes.documentos.includes(record.type) && !state.query) { list.append(documentTile(record)); continue; }
-    const item = document.createElement("li"); item.className = "result-card";
-    const imageUrl = safeLink(record.imagePath);
-    if (imageUrl) {
-      const figure = document.createElement("figure"); figure.className = "result-image";
-      const image = document.createElement("img"); image.src = imageUrl; image.alt = record.imageAlt || ""; image.loading = "lazy"; image.decoding = "async";
-      figure.append(image); item.append(figure);
-    }
-    const meta = document.createElement("div"); meta.className = "result-meta";
-    const type = document.createElement("span"); type.className = "result-type"; type.textContent = record.type; meta.append(type);
-    for (const value of [record.year, record.date ? (record.type === "Tecnologia demandada" ? formatDateLabel(record.date) : record.date) : "", record.area].filter(Boolean)) { const span = document.createElement("span"); span.textContent = value; meta.append(span); }
-    item.append(meta);
-    if (viewTypes.documentos.includes(record.type)) {
-      const info = document.createElement("p"); info.className = "document-result-info";
-      info.textContent = `${documentFormats(record).join(", ")} · ${hasLocalDocument(record) ? "Cópia local associada" : "Referência sem cópia local nesta captura"}`;
-      item.append(info);
-    }
-    const explanation = explainMatch(record, explanationQuery);
-    if (explanation) {
-      const match = document.createElement("p");
-      match.className = "result-match";
-      match.textContent = explanation;
-      item.append(match);
-    }
-    const heading = document.createElement("h3");
-    const anchor = document.createElement("a");
-    anchor.href = `#registro=${encodeURIComponent(record.id)}`;
-    const titleIsDate = /^\d{2}\/\d{2}\/\d{4}$/.test(String(record.title || "").trim()) && record.detail;
-    anchor.textContent = titleIsDate ? record.detail : (record.title || "Registro sem título");
-    heading.append(anchor);
-    item.append(heading);
-    if (record.type === "Tecnologia demandada") {
-      const fields = [
-        ["Origem", record.origin], ["Data do protocolo", formatDateLabel(record.protocolDate)],
-        ["Tipo de tecnologia", record.technologyType], ["Tema da saúde", record.healthTopic],
-        ["Demandante", record.area], ["Status", record.status], ["Indicação", record.indication],
-        ["Motivo da solicitação", record.requestReason], ["Data da decisão", formatDateLabel(record.decisionDate)],
-      ].filter(([, value]) => value);
-      const details = document.createElement("dl"); details.className = "technology-result-fields";
-      for (const [label, value] of fields) { const term = document.createElement("dt"); term.textContent = label; const description = document.createElement("dd"); description.textContent = value; details.append(term, description); }
-      item.append(details);
-    } else if (record.detail && !titleIsDate) { const p = document.createElement("p"); p.textContent = record.detail; item.append(p); }
-    const actions = document.createElement("div"); actions.className = "result-actions";
-    const seenLinks = new Set();
-    for (const doc of (record.documents || []).slice(0, 5)) {
-      const officialLink = /^Abrir (?:painel|página) oficial/i.test(doc.label || "");
-      const href = safeLink(officialLink ? doc.url : doc.localPath || doc.url); if (!href) continue;
-      const linkKey = href + "|" + (doc.label || ""); if (seenLinks.has(linkKey)) continue; seenLinks.add(linkKey);
-      const a = document.createElement("a"); a.href = href; a.textContent = doc.label || "Abrir documento";
-      // Alguns registros rotulam o PDF original como "texto extraído": o rótulo segue o arquivo real.
-      const rawPdf = doc.localPath && /\.pdf/i.test(doc.localPath) && !/\.(?:txt|json)$/i.test(doc.localPath) && /^Ler texto extraído/i.test(doc.label || "");
-      if (rawPdf) { a.textContent = "Baixar PDF original"; a.setAttribute("download", ""); }
-      else if (doc.localPath && !doc.openInline && !officialLink) a.setAttribute("download", "");
-      else { a.target = "_blank"; a.rel = "noopener noreferrer"; const announcement = document.createElement("span"); announcement.className = "visually-hidden"; announcement.textContent = " (abre em nova aba)"; a.append(announcement); }
-      actions.append(a);
-    }
-    if (actions.childElementCount) item.append(actions);
-    list.append(item);
-  }
-  const showing = records.length;
+  const grouped = Boolean(state.query) && renderGroupedResults(list, explanationQuery);
+  if (!grouped && $("#result-groups-nav")) { $("#result-groups-nav").hidden = true; $("#result-groups-nav").replaceChildren(); }
+  if (!grouped) for (const record of records) list.append(resultItem(record, explanationQuery));
+  const showing = grouped ? state.hits.length : records.length;
   const dashboardVisible = state.view === "andamento" && !state.query;
   const correctionNote = state.searchCorrections.length
     ? ` · busca aproximada: ${state.searchCorrections.map(({ from, to }) => `“${from}” → “${to}”`).join(", ")}`
@@ -3227,7 +3337,7 @@ function renderResults() {
   $("#project-dashboard").hidden = !dashboardVisible;
   $("#result-count").textContent = dashboardVisible
     ? "Painel do projeto · visão geral do inventário e das tarefas"
-    : `${state.hits.length.toLocaleString("pt-BR")} resultado${state.hits.length === 1 ? "" : "s"}${state.hits.length ? ` · exibindo ${showing}` : ""}${correctionNote}`;
+    : `${state.hits.length.toLocaleString("pt-BR")} resultado${state.hits.length === 1 ? "" : "s"}${grouped ? ` em ${list.children.length} tipos` : state.hits.length ? ` · exibindo ${showing}` : ""}${correctionNote}`;
   const browserCount = renderConsultationBrowser();
   renderNumbersDashboard();
   const deadlineCount = renderConsultationDeadlines();
@@ -3743,6 +3853,7 @@ async function runSearch(announce = true) {
     $("#search-results").setAttribute("aria-busy", "true");
     $("#result-count").textContent = "Buscando nos catálogos e no texto dos arquivos locais…";
     state.hits = await searchRecords(state.query);
+    state.groupShown = {};
     if (runId !== state.searchRun) return;
   } else {
     $("#search-results").removeAttribute("aria-busy");
