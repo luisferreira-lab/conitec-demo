@@ -1,0 +1,16 @@
+{
+ "verificadoEm": "2026-12-15T10:27:35",
+ "pendentes": 4,
+ "porArea": {
+  "Reuniões": 2,
+  "Recomendações": 1,
+  "Consultas públicas": 1
+ },
+ "relatorio": "atualizacao/relatorios/novidades_2026-12-15.md",
+ "reconstruidoEm": "2026-12-15T10:27:36",
+ "naoAutomatico": [
+  "Conitec em números (exportações do painel)",
+  "Painel de tecnologias demandadas",
+  "Painel de recomendações"
+ ]
+}

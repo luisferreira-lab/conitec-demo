@@ -1,0 +1,91 @@
+{
+  "observed_on": "2026-12-11",
+  "join_rule": "Chave exata ano + número normalizados; títulos não são usados para criar relação.",
+  "archive_consultations": 1079,
+  "archive_unique_keys": 1079,
+  "panel_rows": 1084,
+  "matched_panel_rows": 1076,
+  "unmatched_panel_rows": 8,
+  "archive_keys_without_panel_row": 3,
+  "unmatched_panel": [
+    {
+      "numero": "012/2026",
+      "tecnologia": "Vosoritida acondroplasia em pacientes a partir de 6 meses de idade e cujas epífises...",
+      "key": [
+        "2026",
+        "12"
+      ]
+    },
+    {
+      "numero": "019/2026",
+      "tecnologia": "Edaravona para o tratamento de pacientes adultos com esclerose lateral amiotrófica",
+      "key": [
+        "2026",
+        "19"
+      ]
+    },
+    {
+      "numero": "010/2026",
+      "tecnologia": "Sistema de implante auditivo de ouvido médio para pacientes com perda auditiva neurossensorial",
+      "key": [
+        "2026",
+        "10"
+      ]
+    },
+    {
+      "numero": "030/2026",
+      "tecnologia": "Protocolo Clínico e Diretrizes Terapêuticas do Leiomioma de Útero",
+      "key": [
+        "2026",
+        "30"
+      ]
+    },
+    {
+      "numero": "014/2026",
+      "tecnologia": "Romosozumabe e teriparatida homens com osteoporose grave e falha terapêutica",
+      "key": [
+        "2026",
+        "14"
+      ]
+    },
+    {
+      "numero": "011/2026",
+      "tecnologia": "Protocolo de Uso do Emicizumabe Crianças de 0 a 6 anos com Hemofilia A Fator VIII da Coagulação",
+      "key": [
+        "2026",
+        "11"
+      ]
+    },
+    {
+      "numero": "013/2026",
+      "tecnologia": "Vismodegibe carcinoma basocelular localmente avançado ou metastático",
+      "key": [
+        "2026",
+        "13"
+      ]
+    },
+    {
+      "numero": "031/2026",
+      "tecnologia": "Claritromicina como esquema de segunda linha hanseníase em adultos e crianças reação adversa",
+      "key": [
+        "2026",
+        "31"
+      ]
+    }
+  ],
+  "archive_without_panel": [
+    {
+      "ano": "2018",
+      "numero_consulta": "47"
+    },
+    {
+      "ano": "2026",
+      "numero_consulta": "94"
+    },
+    {
+      "ano": "2026",
+      "numero_consulta": "95"
+    }
+  ],
+  "result": "As linhas sem correspondência ficam independentes; esta comparação não afirma causa nem atualização ausente."
+}

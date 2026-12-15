@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123a62">
+  <title>CONITEC — Pesquisa e informação</title>
+  <link rel="stylesheet" href="./assets/app.css?v=20261215-80">
+  <script type="module" src="./assets/app.js?v=20261215-80"></script>
+</head>
+<body data-view="inicio">
+  <nav class="skip-links" aria-label="Atalhos de teclado">
+    <a class="skip-link" href="#conteudo" accesskey="1" data-skip="conteudo">Ir para o conteúdo [1]</a>
+    <a class="skip-link" href="#primary-nav" accesskey="2" data-skip="menu">Ir para o menu [2]</a>
+    <a class="skip-link" href="#search-input" accesskey="3" data-skip="busca">Ir para a busca [3]</a>
+    <a class="skip-link" href="#rodape" accesskey="4" data-skip="rodape">Ir para o rodapé [4]</a>
+  </nav>
+  <header class="reference-header">
+    <div class="reference-govbar"><div class="reference-inner"><a class="gov-wordmark" href="https://www.gov.br/" target="_blank" rel="noopener noreferrer" aria-label="Portal gov.br (abre em nova aba)">gov.<span>br</span></a><div class="reference-utility" role="group" aria-label="Recursos de acessibilidade"><button type="button" id="accessibility-link">Acessibilidade</button><button type="button" id="contrast-toggle" aria-pressed="false">Alto contraste</button><span class="font-controls" role="group" aria-label="Tamanho da letra"><button type="button" id="font-smaller" aria-label="Diminuir a letra">A−</button><button type="button" id="font-reset" aria-label="Letra no tamanho padrão">A</button><button type="button" id="font-bigger" aria-label="Aumentar a letra">A+</button></span><button type="button" id="libras-toggle" aria-label="Libras: abrir o tradutor VLibras, do governo federal">Libras</button><button type="button" data-view="acesso">Acesso à informação</button><span id="a11y-status" class="visually-hidden" role="status" aria-live="polite"></span></div></div></div>
+    <div class="reference-identity"><div class="reference-inner"><a class="reference-brand" href="./" aria-label="CONITEC, início"><span><small>Ministério da Saúde</small><strong>Comissão Nacional de Incorporação de Tecnologias no SUS — CONITEC</strong></span></a><div class="identity-seal">Governo Federal<br><strong>Ministério da Saúde</strong></div></div></div>
+    <div class="reference-nav-wrap"><button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <nav class="primary-nav" id="primary-nav" aria-label="Navegação principal">
+      <button type="button" data-view="inicio" aria-current="page">Início</button>
+      <button type="button" data-view="vigentes">Consultas públicas</button>
+      <button type="button" data-view="tecnologias">Tecnologias</button>
+      <button type="button" data-view="protocolos">PCDT e diretrizes</button>
+      <button type="button" data-view="numeros">Conitec em números</button>
+      <button type="button" data-view="reunioes">Reuniões</button>
+      <button type="button" data-view="submissao">Submeter proposta</button>
+      <details class="nav-more">
+        <summary>Mais áreas</summary>
+        <div class="nav-more-panel">
+          <button type="button" data-view="andamento">Painel do projeto</button><button type="button" data-view="mapa">Mapa do site</button>
+          <button type="button" data-view="vigentes">Consultas vigentes</button><button type="button" data-view="noticias">Notícias</button>
+          <button type="button" data-view="tecnologias">Tecnologias</button><button type="button" data-view="ats">Avaliação de tecnologias</button>
+          <button type="button" data-view="monitoramento">Monitoramento</button><button type="button" data-view="recomendacoes">Recomendações</button>
+          <button type="button" data-view="numeros">Conitec em Números</button><button type="button" data-view="documentos">Documentos</button>
+          <button type="button" data-view="reunioes">Reuniões</button><button type="button" data-view="participacao">Participação social</button>
+          <button type="button" data-view="conteudo">Centrais de conteúdo</button><button type="button" data-view="glossario">Glossário</button>
+          <button type="button" data-view="acesso">Acesso à informação</button><button type="button" data-view="submissao">Submissão</button>
+        </div>
+      </details>
+    </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Busca integrada da CONITEC</p>
+        <h1 id="page-title" tabindex="-1">Encontre uma tecnologia, doença, medicamento, CID ou protocolo</h1>
+        <p>Acompanhe o que está em avaliação e encontre consultas públicas, recomendações, decisões e protocolos relacionados.</p>
+      </div>
+      <form class="search-form" id="search-form" role="search" aria-label="Busca no catálogo">
+        <label class="visually-hidden" for="search-input">O que você procura?</label>
+        <div class="search-row">
+          <input id="search-input" type="search" autocomplete="off" placeholder="Ex.: consulta 69, diabetes, CID E10">
+          <button class="button button-primary" type="submit">Buscar</button>
+        </div>
+        <details class="search-options">
+          <summary>Filtros de busca</summary>
+          <div class="filter-row">
+            <div><label for="type-filter">Tipo de conteúdo</label><select id="type-filter"><option value="">Todos</option></select></div>
+            <div><label for="year-filter">Ano</label><select id="year-filter"><option value="">Todos os anos</option></select></div>
+          </div>
+          <button class="button button-secondary" id="clear-search" type="button">Limpar busca e filtros</button>
+        </details>
+        <p class="search-help" id="search-help">A busca ignora acentos e inclui o conteúdo textual dos arquivos locais compatíveis.</p>
+      </form>
+    </section>
+
+    <div id="home-content" class="home-content">
+      <section class="home-personas" aria-labelledby="home-personas-title">
+        <div><h2 id="home-personas-title">O que você quer fazer?</h2><p>Escolha o perfil que melhor descreve o que você precisa fazer.</p></div>
+        <div class="home-persona-grid">
+          <button class="home-persona-card" type="button" data-view="participacao"><span class="persona-icon" aria-hidden="true">☺</span><strong>Cidadão ou paciente</strong><span>Entender avaliações e participar</span></button>
+          <button class="home-persona-card" type="button" data-view="protocolos"><span class="persona-icon" aria-hidden="true">+</span><strong>Profissional de saúde</strong><span>Consultar PCDT e evidências</span></button>
+          <button class="home-persona-card" type="button" data-view="documentos"><span class="persona-icon" aria-hidden="true">Σ</span><strong>Pesquisador</strong><span>Acessar evidências e dados</span></button>
+          <button class="home-persona-card" type="button" data-view="recomendacoes"><span class="persona-icon" aria-hidden="true">▦</span><strong>Gestor do SUS</strong><span>Acompanhar decisões e indicadores</span></button>
+          <button class="home-persona-card" type="button" data-view="submissao"><span class="persona-icon" aria-hidden="true">↑</span><strong>Submeter tecnologia</strong><span>Preparar uma proposta</span></button>
+        </div>
+      </section>
+      <section class="home-section" aria-labelledby="home-numbers-title">
+        <div class="section-heading"><div><h2 id="home-numbers-title">Conitec em números</h2><p id="home-numbers-note">Indicadores do portal da CONITEC.</p></div>
+          <button class="section-link" type="button" data-view="numeros">Ver painel completo →</button>
+        </div>
+        <div id="home-numbers" class="stats"></div>
+      </section>
+      <section id="home-featured-technology" class="home-featured-technology" aria-labelledby="home-feature-title">
+        <div class="section-heading"><div><h2 id="home-feature-title">Acompanhe uma tecnologia do início à decisão</h2><p id="home-feature-note">Uma jornada unificada com status e documentos ligados à captura local.</p></div><button class="section-link" type="button" data-view="tecnologias">Ver todas as tecnologias →</button></div>
+        <div class="consultation-picker" hidden>
+          <label for="journey-search">Buscar consulta para acompanhar</label>
+          <input id="journey-search" type="search" autocomplete="off" placeholder="Número, tecnologia ou ano. Ex.: 76/2026, cabotegravir, 2019" aria-describedby="journey-count">
+          <label for="journey-consultation">Consulta acompanhada</label>
+          <select id="journey-consultation" aria-describedby="journey-count"></select>
+          <p id="journey-count" class="picker-count" aria-live="polite"></p>
+        </div>
+        <div class="home-feature-grid" hidden>
+          <div id="home-journey-card"></div>
+          <aside class="home-feature-aside">
+            <h3>Resumo da avaliação</h3>
+            <ul><li><strong>Etapa observada</strong><span id="home-feature-summary"></span></li>
+              <li><strong>O que posso fazer?</strong><span id="home-feature-help"></span></li>
+              <li><strong>Próximo passo</strong><span id="home-feature-next"></span></li>
+              <li id="home-feature-demand-item" hidden><strong>Demanda relacionada</strong><a id="home-feature-demand"></a><small>Vínculo pelo nome da tecnologia no painel de demandas; confira na ficha.</small></li>
+              <li><strong>Ficha local</strong><a id="home-feature-record">Ver ficha completa da consulta</a></li>
+              <li><strong>Fonte</strong><a id="home-feature-source" target="_blank" rel="noopener noreferrer">Consultar registro oficial da CONITEC</a></li></ul>
+          </aside>
+        </div>
+      </section>
+      <section class="home-section" aria-labelledby="home-consults-title">
+        <div class="section-heading"><div><h2 id="home-consults-title">Consultas públicas</h2><p id="home-consults-note">Consulte o tema, o prazo informado e os documentos da proposta.</p></div>
+          <button class="section-link" type="button" data-view="consultas">Ver encerradas →</button>
+        </div>
+        <div class="home-consult-filter"><label for="home-consult-query">Filtrar consultas</label>
+          <input id="home-consult-query" type="search" placeholder="Tema, tecnologia ou número da consulta">
+        </div>
+        <p id="home-consult-count" class="visually-hidden" role="status"></p>
+        <div id="home-consult-cards" class="home-consult-cards"></div>
+      </section>
+      <section class="home-section" aria-labelledby="home-pcdt-title">
+        <div class="section-heading"><div><h2 id="home-pcdt-title">PCDT e Diretrizes</h2><p>Encontre protocolos clínicos por condição, medicamento ou código CID.</p></div>
+          <button class="section-link" type="button" data-view="protocolos">Ver protocolos →</button>
+        </div>
+        <div class="home-protocol-grid">
+          <article class="home-panel"><h3>Buscar protocolos clínicos</h3>
+            <form id="home-protocol-form" role="search" aria-label="Buscar protocolos clínicos">
+              <label for="home-protocol-query">Condição, medicamento ou CID-10</label>
+              <div class="search-row"><input id="home-protocol-query" type="search" placeholder="Ex.: E10 ou esclerose múltipla"><button class="btn primary" type="submit">Buscar</button></div>
+            </form>
+          </article>
+          <article class="home-panel" id="home-protocol-feature" hidden><h3>Protocolo em destaque</h3><p id="home-protocol-name"></p><a class="section-link" id="home-protocol-link">Ver protocolo e documentos →</a></article>
+        </div>
+      </section>
+      <section id="home-process" class="home-process" aria-labelledby="home-process-title">
+        <div class="home-process-heading"><div><p class="eyebrow">Da solicitação à decisão</p><h2 id="home-process-title">A jornada de incorporação no SUS</h2><p>Dez etapas organizadas em cinco momentos. Selecione uma etapa para ver o fluxo completo e os responsáveis.</p></div><button class="button button-secondary" type="button" data-view="fluxo">Ver as 10 etapas</button></div>
+        <ol class="home-timeline">
+          <li><button type="button" data-view="fluxo"><span class="timeline-range">01–02</span><strong>Entrada e análise</strong><span>Pedido recebido e documentação avaliada.</span></button></li>
+          <li><button type="button" data-view="fluxo"><span class="timeline-range">03–04</span><strong>Avaliação técnica</strong><span>Evidências analisadas e recomendação preliminar.</span></button></li>
+          <li><button type="button" data-view="fluxo"><span class="timeline-range">05</span><strong>Consulta pública</strong><span>Sociedade contribui com o processo.</span></button></li>
+          <li><button type="button" data-view="fluxo"><span class="timeline-range">06–09</span><strong>Análise final</strong><span>Contribuições são avaliadas e a recomendação revista.</span></button></li>
+          <li><button type="button" data-view="fluxo"><span class="timeline-range">10</span><strong>Decisão</strong><span>Decisão publicada no Diário Oficial da União.</span></button></li>
+        </ol>
+        <p class="home-process-source">Fluxo resumido a partir das etapas públicas da CONITEC. Consulte os detalhes e responsáveis na página do processo.</p>
+      </section>
+
+      <details class="home-extras">
+        <summary>Mais áreas e acervos da CONITEC</summary>
+        <h2>Conteúdo disponível na captura</h2>
+      <section id="home-stats" class="stats" aria-label="Conteúdo disponível nesta captura">
+        <div><strong id="stat-consultas">—</strong><span>consultas encerradas</span></div>
+        <div><strong id="stat-protocolos">—</strong><span>protocolos e diretrizes</span></div>
+        <div><strong id="stat-medicamentos">—</strong><span>relações medicamento/CID</span></div>
+        <div><strong id="stat-documentos">—</strong><span>links documentais</span></div>
+      </section>
+
+        <section id="home-observation" class="home-observation" aria-label="Destaques e atalhos da página inicial"></section>
+        <section class="home-catalogue" aria-labelledby="home-catalogue-title"><h2 id="home-catalogue-title">Explore por assunto</h2><div class="home-area-links">
+          <button class="btn" type="button" data-view="andamento">Acompanhar o projeto</button>
+          <button class="btn" type="button" data-view="institucional">Áreas da CONITEC</button>
+          <button class="btn" type="button" data-view="fluxo">Entender o fluxo no SUS</button>
+          <button class="btn" type="button" data-view="catalogo">Catálogo completo <span id="home-catalog-count"></span></button>
+          <button class="btn" type="button" data-view="mapa">Mapa do site</button>
+          <button class="btn" type="button" data-view="consultas">Consultar histórico</button>
+          <button class="btn" type="button" data-view="vigentes">Ver consultas vigentes</button>
+          <button class="btn" type="button" data-view="tecnologias">Localizar tecnologias</button>
+          <button class="btn" type="button" data-view="ats">Avaliação de tecnologias</button>
+          <button class="btn" type="button" data-view="protocolos">Pesquisar protocolos e CID</button>
+          <button class="btn" type="button" data-view="recomendacoes">Ver recomendações</button>
+          <button class="btn" type="button" data-view="numeros">Conitec em números</button>
+          <button class="btn" type="button" data-view="documentos">Abrir documentos</button>
+          <button class="btn" type="button" data-view="participacao">Participação social</button>
+          <button class="btn" type="button" data-view="conteudo">Centrais de conteúdo</button>
+          <button class="btn" type="button" data-view="glossario">Glossário</button>
+          <button class="btn" type="button" data-view="acesso">Acesso à informação</button>
+          <button class="btn" type="button" data-view="noticias">Notícias</button>
+        </div></section>
+      </details>
+    </div>
+    <template id="consultation-card-template">
+      <article class="home-feature-card">
+        <div class="badges"></div>
+        <h3 class="consultation-topic" tabindex="-1"></h3>
+        <p class="meta"></p>
+        <ol class="journey" aria-label="Etapas da avaliação"></ol>
+        <div class="actions">
+          <a class="btn primary consultation-official" target="_blank" rel="noopener noreferrer"></a>
+          <button class="btn consultation-summary" type="button">Entenda em 1 minuto</button>
+          <button class="btn consultation-documents" type="button">Documentos</button>
+        </div>
+      </article>
+    </template>
+    <dialog id="consultation-dialog" class="quick-summary-dialog" aria-labelledby="consultation-dialog-title">
+      <div class="quick-summary-content">
+        <h2 id="consultation-dialog-title"></h2>
+        <p id="consultation-dialog-topic"></p>
+        <div id="consultation-dialog-body"></div>
+        <form method="dialog" class="actions"><button class="btn" type="submit">Fechar</button></form>
+      </div>
+    </dialog>
+
+    <section class="results-section" aria-label="Conteúdo e resultados da seção">
+      <div class="section-heading">
+        <div><p class="eyebrow" id="view-label">Busca integrada</p><h2 id="results-title" tabindex="-1">Explore os dados</h2></div>
+        <p id="result-count" class="result-count" aria-live="polite"></p>
+      </div>
+      <section id="section-overview" class="section-overview" aria-label="Contexto da seção" hidden>
+        <div><p id="section-overview-eyebrow" class="eyebrow"></p><h3 id="section-overview-title"></h3><p id="section-overview-copy"></p></div>
+        <div class="section-overview-meta"><strong id="section-overview-count"></strong><span id="section-overview-count-label"></span></div>
+        <div id="section-shortcuts" class="section-shortcuts" role="group" aria-label="Buscas sugeridas"></div>
+      </section>
+      <section id="section-facets" class="section-facets" aria-labelledby="section-facets-title" hidden>
+        <div><h3 id="section-facets-title">Explore este acervo</h3><p id="section-facets-help"></p></div>
+        <div id="section-facet-options" class="section-facet-options" role="group"></div>
+        <section id="pcdt-status-facets" class="pcdt-status-facets" aria-labelledby="pcdt-status-title" hidden>
+          <div><h4 id="pcdt-status-title">Protocolos em elaboração e atualização</h4><p id="pcdt-status-help"></p></div>
+          <div id="pcdt-status-options" class="section-facet-options" role="group" aria-label="Filtrar PCDT pela situação observada no painel"></div>
+        </section>
+      </section>
+      <section id="site-map" class="site-map" aria-labelledby="site-map-title" hidden>
+        <div class="special-view-heading">
+          <div><p class="eyebrow">Navegação completa</p><h3 id="site-map-title">Tudo o que há neste site</h3></div>
+          <p id="site-map-note">Primeiro as páginas desta versão. Depois, o inventário das páginas do portal oficial capturadas, com a situação e a data de cada captura.</p>
+        </div>
+        <nav class="site-map-local" aria-labelledby="site-map-local-title">
+          <h4 id="site-map-local-title">Páginas desta versão</h4>
+          <div id="site-map-local-groups" class="site-map-local-groups"></div>
+        </nav>
+        <section class="site-accessibility" aria-labelledby="site-accessibility-title">
+          <h4 id="site-accessibility-title" tabindex="-1">Acessibilidade</h4>
+          <p>Este site segue as recomendações do eMAG (Modelo de Acessibilidade em Governo Eletrônico) e da WCAG 2.2, nível AA.</p>
+          <h5>Para quem usa teclado ou leitor de tela</h5>
+          <ul>
+            <li>Ao apertar <kbd>Tab</kbd> no início da página aparecem quatro atalhos: conteúdo, menu, busca e rodapé. Com o atalho do navegador (<kbd>Alt</kbd> + número no Chrome e no Edge, <kbd>Alt</kbd> + <kbd>Shift</kbd> + número no Firefox) você vai direto: <kbd>1</kbd> conteúdo, <kbd>2</kbd> menu, <kbd>3</kbd> busca, <kbd>4</kbd> rodapé.</li>
+            <li>Todos os botões e links têm nome que faz sentido fora do contexto, e o foco do teclado fica sempre visível.</li>
+            <li>Os títulos seguem uma ordem (um título principal por página e subtítulos em sequência), para navegar pelos títulos no leitor de tela.</li>
+            <li>Toda imagem com informação tem descrição, e os cartões do Glossário têm o texto transcrito.</li>
+          </ul>
+          <h5>Para quem tem baixa visão</h5>
+          <ul>
+            <li>Os botões <strong>A−</strong>, <strong>A</strong> e <strong>A+</strong>, no topo, mudam o tamanho da letra (até 150%). O zoom do navegador (<kbd>Ctrl</kbd> + <kbd>+</kbd>) também funciona até 400%, sem rolagem lateral.</li>
+            <li>O botão <strong>Alto contraste</strong> troca as cores da página. O site também respeita o modo de alto contraste do sistema. As duas escolhas ficam guardadas neste navegador.</li>
+            <li>Textos e fundos têm contraste de pelo menos 4,5:1, e nenhuma informação depende só da cor.</li>
+          </ul>
+          <h5>Para pessoas surdas ou com deficiência auditiva</h5>
+          <ul>
+            <li>O botão <strong>Libras</strong>, no topo, abre o VLibras, tradutor do governo federal que traduz o texto da página para a Língua Brasileira de Sinais. Ele precisa de internet.</li>
+            <li>As gravações das reuniões ficam no YouTube da CONITEC. Lá, o botão <strong>CC</strong> liga as legendas quando o vídeo as oferece (muitas são automáticas e podem ter erros).</li>
+            <li>Toda reunião com gravação nesta versão também tem a <strong>ata</strong>, o registro escrito do que foi discutido e decidido.</li>
+          </ul>
+          <p class="site-accessibility-check">Cada página é conferida por duas verificações automáticas (links e botões; contraste, títulos, rótulos, foco e tamanho dos alvos) no computador, no tablet e em telas de celular de 320 e 375 px. Ainda falta o teste com pessoas que usam leitor de tela no dia a dia.</p>
+          <p>Encontrou uma barreira? Registre pela <a href="https://falabr.cgu.gov.br/" target="_blank" rel="noopener noreferrer">Fala.BR<span class="visually-hidden"> (abre em nova aba)</span></a>, o canal oficial de ouvidoria.</p>
+        </section>
+        <h4 class="site-map-inventory-title">Páginas do portal oficial capturadas</h4>
+        <div class="site-map-controls">
+          <div><label for="site-map-filter">Filtrar páginas por nome ou endereço</label><input id="site-map-filter" type="search" autocomplete="off" placeholder="Ex.: recomendações, reuniões, PCDT"></div>
+          <div><label for="site-map-area">Área</label><select id="site-map-area"><option value="">Todas as áreas</option></select></div>
+          <div><label for="site-map-status-filter">Situação da captura</label><select id="site-map-status-filter"><option value="">Todas as situações</option><option value="extraido">Conteúdo extraído</option><option value="extraido_parcial">Captura parcial</option><option value="capturado">Página capturada</option><option value="visitado_com_extracao">Conteúdo observado</option><option value="restrito">Acesso restrito</option><option value="identificado">Endereço identificado</option></select></div>
+          <button class="button button-secondary" id="clear-site-map-filters" type="button">Limpar filtros do mapa</button>
+        </div>
+        <p id="site-map-status" class="site-map-status" role="status" aria-live="polite"></p>
+        <div id="site-map-groups" class="site-map-groups"></div>
+      </section>
+      <section id="document-library" class="document-library" aria-labelledby="document-library-title" hidden>
+        <div class="special-view-heading"><div><p class="eyebrow">Biblioteca documental</p><h3 id="document-library-title">Encontre pelo formato e pela disponibilidade</h3></div><p>As quantidades descrevem os registros do índice local e a cópia principal associada a cada ficha.</p></div>
+        <div class="document-library-metrics" role="group" aria-label="Resumo da biblioteca"><div><strong id="document-library-total">—</strong><span>registros na biblioteca</span></div><div><strong id="document-library-local">—</strong><span>com arquivo local associado</span></div><div><strong id="document-library-external">—</strong><span>sem cópia local principal</span></div></div>
+        <form id="document-library-filters" class="document-library-filters" aria-label="Filtrar documentos">
+          <div><label for="document-format-filter">Formato</label><select id="document-format-filter"><option value="">Todos os formatos</option></select></div>
+          <div><label for="document-availability-filter">Disponibilidade</label><select id="document-availability-filter"><option value="">Todas as disponibilidades</option><option value="local">Com cópia local</option><option value="externo">Somente referência/link</option></select></div>
+          <button id="clear-document-filters" class="button button-secondary" type="button">Limpar filtros da biblioteca</button>
+        </form>
+        <p id="document-library-status" class="document-library-status" role="status" aria-live="polite"></p>
+      </section>
+      <section id="protocol-directory" class="protocol-directory" aria-labelledby="protocol-directory-title" hidden>
+        <div class="special-view-heading">
+          <div><p class="eyebrow">Navegação clínica</p><h3 id="protocol-directory-title">Localize um protocolo por condição, medicamento ou CID</h3></div>
+          <p>As relações exibidas vêm do catálogo local de PCDT e Medicamento/CID. Abra uma ficha para consultar detalhes e documentos da fonte.</p>
+        </div>
+        <form id="protocol-directory-form" class="protocol-directory-form" role="search" aria-label="Localizar PCDT, medicamento ou código CID">
+          <label for="protocol-directory-search">Condição, medicamento ou CID-10</label>
+          <div class="protocol-directory-search-row">
+            <input id="protocol-directory-search" type="search" autocomplete="off" placeholder="Ex.: diabetes, metformina, E10">
+            <button class="button button-primary" type="submit">Localizar</button>
+            <button class="button button-secondary" id="clear-protocol-search" type="button">Limpar</button>
+          </div>
+        </form>
+        <div class="protocol-directory-tools">
+          <div id="protocol-directory-chips" class="chips" role="group" aria-label="Buscas rápidas">
+            <button type="button" class="chip" data-protocol-chip="diabetes">Diabetes</button>
+            <button type="button" class="chip" data-protocol-chip="câncer">Câncer</button>
+            <button type="button" class="chip" data-protocol-chip="artrite">Artrite</button>
+            <button type="button" class="chip" data-protocol-chip="hepatite">Hepatites</button>
+            <button type="button" class="chip" data-protocol-chip="esclerose">Esclerose</button>
+            <button type="button" class="chip" data-protocol-chip="transtorno">Saúde mental</button>
+            <button type="button" class="chip" data-protocol-chip="E10">CID E10</button>
+          </div>
+          <div class="protocol-directory-sort"><label for="protocol-directory-sort">Ordenar</label>
+            <select id="protocol-directory-sort"><option value="alfabetica">Ordem alfabética</option><option value="medicamentos">Mais medicamentos</option></select></div>
+        </div>
+        <p id="protocol-directory-status" class="protocol-directory-status" role="status" aria-live="polite" tabindex="-1"></p>
+        <div id="protocol-directory-results" class="protocol-directory-results"></div>
+        <button id="protocol-directory-more" class="button button-secondary" type="button" hidden>Mostrar mais protocolos</button>
+      </section>
+      <section id="recommendation-filters" class="recommendation-filters" aria-labelledby="recommendation-filters-title" hidden>
+        <div class="special-view-heading">
+          <div><p class="eyebrow">Decisões em foco</p><h3 id="recommendation-filters-title">Explore recomendações por decisão e tipo</h3></div>
+          <p>As contagens vêm dos campos estruturados das fichas. As decisões finais da Conitec e do Ministério da Saúde permanecem separadas.</p>
+        </div>
+        <div class="recommendation-filter-groups">
+          <section aria-labelledby="recommendation-final-title"><h4 id="recommendation-final-title">Recomendação final da Conitec</h4><div id="recommendation-final-options" class="recommendation-filter-options" role="group" aria-label="Filtrar pela recomendação final da Conitec"></div></section>
+          <section aria-labelledby="recommendation-ms-title"><h4 id="recommendation-ms-title">Decisão do Ministério da Saúde</h4><div id="recommendation-ms-options" class="recommendation-filter-options" role="group" aria-label="Filtrar pela decisão do Ministério da Saúde"></div></section>
+          <section aria-labelledby="recommendation-type-title"><h4 id="recommendation-type-title">Tipo de tecnologia</h4><div id="recommendation-type-options" class="recommendation-filter-options" role="group" aria-label="Filtrar pelo tipo de tecnologia"></div></section>
+        </div>
+        <button id="clear-recommendation-filters" class="button button-secondary" type="button">Limpar filtros desta página</button>
+      </section>
+      <section id="meeting-material-filters" class="meeting-material-filters" aria-labelledby="meeting-material-title" hidden>
+        <div class="special-view-heading">
+          <div><p class="eyebrow">Agenda e memória</p><h3 id="meeting-material-title">Encontre reuniões pelos materiais associados</h3></div>
+          <p id="meeting-material-note">Os filtros consideram os materiais explicitamente associados às fichas. Registros sem material associado permanecem na listagem geral.</p>
+        </div>
+        <div id="meeting-material-options" class="meeting-material-options" role="group" aria-label="Filtrar reuniões pelo material associado"></div>
+      </section>
+      <section id="technology-filters" class="technology-filters" aria-labelledby="technology-directory-title" hidden>
+        <div class="special-view-heading"><div><p class="eyebrow">Dados de tecnologias</p><h3 id="technology-directory-title">Explore as demandas por status e tema</h3></div><p id="technology-observation-note"></p></div>
+        <div id="technology-snapshot" class="technology-snapshot" role="group" aria-label="Indicadores observados no painel"></div>
+        <form id="technology-filter-form" class="technology-filter-form" aria-label="Filtrar tecnologias demandadas">
+          <div><label for="technology-status-filter">Status</label><select id="technology-status-filter"><option value="">Todos os status</option></select></div>
+          <div><label for="technology-kind-filter">Tipo de tecnologia</label><select id="technology-kind-filter"><option value="">Todos os tipos</option></select></div>
+          <div><label for="technology-topic-filter">Tema da saúde</label><select id="technology-topic-filter"><option value="">Todos os temas</option></select></div>
+          <button class="button button-secondary" id="clear-technology-filters" type="button">Limpar filtros da página</button>
+        </form>
+        <p id="technology-filter-status" class="technology-filter-status" role="status" aria-live="polite"></p>
+      </section>
+      <section id="ceaf-dashboard" class="ceaf-dashboard" aria-labelledby="ceaf-dashboard-title" hidden>
+        <div class="special-view-heading"><div><p class="eyebrow">Painel de utilização</p><h3 id="ceaf-dashboard-title">Monitoramento de medicamentos do CEAF no SUS</h3></div><p id="ceaf-observation-note"></p></div>
+        <div class="ceaf-controls"><label for="ceaf-scenario">Cenário observado</label><select id="ceaf-scenario"><option value="padrao">Estado padrão do painel — Acne grave</option><option value="2019">Seleção observada — ano de 2019</option></select><p id="ceaf-scenario-note" role="status" aria-live="polite"></p></div>
+        <div id="ceaf-metrics" class="ceaf-metrics" role="group" aria-label="Indicadores agregados observados"></div>
+        <section class="ceaf-topics" aria-labelledby="ceaf-topics-title"><h4 id="ceaf-topics-title">O que o painel permite explorar</h4><ul id="ceaf-topic-list" class="ceaf-topic-list"></ul><p id="ceaf-grain-note"></p></section>
+        <p id="ceaf-scope-note" class="ceaf-scope-note"></p>
+        <div id="ceaf-source-links" class="ceaf-source-links"></div>
+      </section>
+      <section id="content-library" class="content-library" aria-labelledby="content-library-title" hidden>
+        <div class="special-view-heading"><div><p class="eyebrow">Biblioteca virtual</p><h3 id="content-library-title">Materiais da Conitec por assunto</h3></div><p>Lista da página oficial capturada em 11/12/2026. Os arquivos abrem a cópia local; os vídeos abrem no YouTube.</p></div>
+        <div id="content-library-body" aria-busy="true"><p>Carregando a biblioteca…</p></div>
+      </section>
+      <section id="mht-library" class="mht-library" aria-labelledby="mht-library-title" hidden>
+        <div class="special-view-heading"><div><p class="eyebrow">Monitoramento do Horizonte Tecnológico</p><h3 id="mht-library-title">Alertas, informes e relatórios de monitoramento</h3></div><p id="mht-library-note">Publicações da Conitec sobre tecnologias novas e emergentes e sobre o uso de tecnologias já incorporadas. Lista da página oficial capturada em 11/12/2026.</p></div>
+        <form id="mht-form" class="society-reports-form" role="search" aria-label="Buscar publicações do monitoramento">
+          <label for="mht-search">Buscar por tecnologia, doença ou ano</label>
+          <input id="mht-search" type="search" autocomplete="off" placeholder="Ex.: covid, hemofilia, 2022">
+        </form>
+        <div id="mht-chips" class="protocol-chips" role="group" aria-label="Tipo de publicação"></div>
+        <p id="mht-status" class="picker-count" aria-live="polite"></p>
+        <ul id="mht-list" class="society-reports-list"></ul>
+      </section>
+      <section id="catalog-guide" class="transparency-directory catalog-guide" aria-labelledby="catalog-guide-title" hidden>
+        <div class="special-view-heading">
+          <div><p class="eyebrow">Acervo integrado</p><h3 id="catalog-guide-title">Por onde começar</h3></div>
+          <p id="catalog-guide-note"></p>
+        </div>
+        <ul id="catalog-guide-list" class="catalog-guide-list"></ul>
+      </section>
+      <section id="institutional-directory" class="transparency-directory institutional-directory" aria-labelledby="institutional-directory-title" hidden>
+        <div class="special-view-heading">
+          <div><p class="eyebrow">Institucional</p><h3 id="institutional-directory-title">O que é a Conitec</h3></div>
+          <p>Resumo da página oficial "Conheça a Conitec" (modificada em 23/06/2026), capturada em 11/12/2026.</p>
+        </div>
+        <div class="institutional-about">
+          <ul class="institutional-facts">
+            <li><strong>Função:</strong> assessora o Ministério da Saúde na incorporação, exclusão ou alteração de tecnologias no SUS e na criação ou atualização de protocolos clínicos e diretrizes terapêuticas.</li>
+            <li><strong>Prazo:</strong> 180 dias para a decisão, prorrogáveis por mais 90.</li>
+            <li><strong>Critérios:</strong> evidências científicas de eficácia, acurácia, efetividade e segurança, mais avaliação econômica comparada às tecnologias já ofertadas. O produto precisa ter registro na Anvisa.</li>
+            <li><strong>Composição:</strong> três comitês (Medicamentos; Produtos e Procedimentos; Protocolos Clínicos e Diretrizes Terapêuticas), cada um com 17 instituições com direito a voto, e a Secretaria-Executiva exercida pelo DGITS/SCTIE/MS.</li>
+          </ul>
+          <div id="institutional-about-actions" class="transparency-card-actions"></div>
+        </div>
+        <h4 class="institutional-subtitle">Canais e temas</h4>
+        <div id="institutional-cards" class="transparency-cards"></div>
+        <div class="institutional-laws">
+          <h4 class="institutional-subtitle" id="institutional-law-title">Legislação</h4>
+          <p id="institutional-law-note" class="institutional-law-note"></p>
+          <div id="institutional-law-groups"></div>
+        </div>
+      </section>
+      <section id="transparency-directory" class="transparency-directory" aria-labelledby="transparency-directory-title" hidden>
+        <div class="special-view-heading">
+          <div><p class="eyebrow">Transparência pública</p><h3 id="transparency-directory-title">Acesse informações por assunto</h3></div>
+          <p id="transparency-directory-note"></p>
+        </div>
+        <aside class="lai-howto" aria-labelledby="lai-howto-title">
+          <h4 id="lai-howto-title">Como pedir uma informação</h4>
+          <ol>
+            <li>Procure antes nesta página e na busca do site: muita informação já está publicada.</li>
+            <li>Se não encontrar, faça o pedido pela plataforma Fala.BR, com base na Lei de Acesso à Informação (Lei nº 12.527/2011).</li>
+            <li>O órgão tem até 20 dias para responder, prazo que pode ser prorrogado por mais 10 com justificativa.</li>
+          </ol>
+          <a class="btn primary" href="https://falabr.cgu.gov.br/" target="_blank" rel="noopener noreferrer" aria-label="Fazer pedido no Fala.BR (site oficial da CGU, abre em nova aba)">Fazer pedido no Fala.BR</a>
+        </aside>
+        <div id="transparency-directory-groups" class="transparency-directory-groups"></div>
+      </section>
+      <section id="participation-directory" class="participation-directory" aria-labelledby="participation-directory-title" hidden>
+        <div class="special-view-heading">
+          <div><p class="eyebrow">Participação social</p><h3 id="participation-directory-title">Escolha como acompanhar ou contribuir</h3></div>
+          <p id="participation-directory-note"></p>
+        </div>
+        <div id="participation-directory-groups" class="participation-directory-groups"></div>
+        <section class="society-reports" aria-labelledby="society-reports-title">
+          <h4 id="society-reports-title">Relatórios para a Sociedade</h4>
+          <p>Versões em linguagem simples das avaliações da Conitec. A lista vem da página oficial capturada em 11/12/2026; cada relatório abre a cópia local em PDF.</p>
+          <form id="society-reports-form" class="society-reports-form" role="search" aria-label="Buscar relatórios para a sociedade">
+            <label for="society-reports-search">Buscar por tecnologia, doença ou número</label>
+            <input id="society-reports-search" type="search" autocomplete="off" placeholder="Ex.: insulina, 337, esclerose">
+          </form>
+          <p id="society-reports-status" class="picker-count" aria-live="polite"></p>
+          <ul id="society-reports-list" class="society-reports-list"></ul>
+          <button id="society-reports-more" class="btn" type="button" hidden>Mostrar mais relatórios</button>
+        </section>
+      </section>
+      <section id="ats-directory" class="ats-directory" aria-labelledby="ats-directory-title" hidden>
+        <div class="special-view-heading">
+          <div><p class="eyebrow">Avaliação de tecnologias</p><h3 id="ats-directory-title">Explore as áreas de avaliação da CONITEC</h3></div>
+          <p id="ats-directory-note"></p>
+        </div>
+        <form id="ats-faq-form" class="ats-faq" role="search" aria-label="Buscar perguntas e respostas sobre tecnologias">
+          <label for="ats-faq-search">Perguntas e respostas sobre uma tecnologia</label>
+          <input id="ats-faq-search" type="search" autocomplete="off" placeholder="Ex.: abiraterona, câncer de mama, insulina" aria-describedby="ats-faq-status">
+          <p id="ats-faq-status" class="ats-faq-status" role="status" aria-live="polite"></p>
+          <ul id="ats-faq-results" class="ats-faq-results"></ul>
+        </form>
+        <div id="ats-directory-cards" class="ats-directory-groups"></div>
+      </section>
+      <section id="glossary-directory" class="glossary-directory" aria-labelledby="glossary-directory-title" hidden>
+        <div class="special-view-heading"><div><p class="eyebrow">Glossário visual</p><h3 id="glossary-directory-title">Termos usados pela CONITEC</h3></div><p id="glossary-directory-note"></p></div>
+        <div id="glossary-cards" class="glossary-cards"></div>
+      </section>
+      <section id="flow-directory" class="flow-directory" aria-labelledby="flow-directory-title" hidden>
+        <div class="special-view-heading"><div><p class="eyebrow">Processo de incorporação</p><h3 id="flow-directory-title">Como uma tecnologia é avaliada para o SUS</h3></div><p id="flow-observation-note"></p></div>
+        <div class="flow-source-actions"><a id="flow-source-link" href="" target="_blank" rel="noopener noreferrer">Consultar página oficial do fluxo <span class="visually-hidden"> (abre em nova aba)</span></a><a id="flow-image-link" href="" target="_blank" rel="noopener noreferrer">Abrir infográfico original salvo localmente</a></div>
+        <ol id="flow-step-list" class="flow-step-list" aria-label="Etapas do fluxo de incorporação de tecnologias"></ol>
+      </section>
+      <section id="submission-guide" class="submission-guide" aria-labelledby="submission-guide-title" hidden>
+        <div class="special-view-heading"><div><p class="eyebrow">Orientação para proponentes</p><h3 id="submission-guide-title">Prepare uma proposta para avaliação</h3></div><p id="submission-observation-note"></p></div>
+        <div class="submission-guide-actions"><a id="submission-source-link" href="" target="_blank" rel="noopener noreferrer">Consultar orientações oficiais da CONITEC <span class="visually-hidden"> (abre em nova aba)</span></a><a id="submission-service-link" href="" target="_blank" rel="noopener noreferrer">Acessar o serviço de protocolo do Ministério da Saúde <span class="visually-hidden"> (abre em nova aba)</span></a></div>
+        <p class="submission-guide-warning">Este guia organiza uma captura local de 11/12/2026. Ele não substitui as instruções atuais do serviço oficial, não guarda o checklist e não envia documentos.</p>
+        <div class="submission-checklist-heading"><h4>Lista de conferência</h4><p id="submission-checklist-status" role="status" aria-live="polite">0 itens conferidos.</p><button id="clear-submission-checklist" class="button button-secondary" type="button">Limpar checklist</button></div>
+        <div class="submission-checklist-groups">
+          <fieldset class="submission-checklist-group"><legend>Defina a proposta e o proponente</legend>
+            <label class="submission-check-item"><input type="checkbox" data-submission-check><span>Identifique se a proposta trata de incorporação, exclusão ou alteração de tecnologia em saúde.</span></label>
+            <label class="submission-check-item"><input type="checkbox" data-submission-check><span>Prepare ofício assinado e datado, com identificação do proponente, destinatário, tecnologia e indicação.</span></label>
+            <label class="submission-check-item"><input type="checkbox" data-submission-check><span>Reúna os documentos do proponente conforme se trate de pessoa física ou pessoa jurídica.</span></label>
+            <label class="submission-check-item"><input type="checkbox" data-submission-check><span>Confira a versão adequada do formulário de demanda interna ou externa; a captura não tinha links para baixar esses formulários.</span></label>
+          </fieldset>
+          <fieldset class="submission-checklist-group"><legend>Organize a documentação técnica</legend>
+            <label class="submission-check-item"><input type="checkbox" data-submission-check><span>Prepare o documento principal com condição de saúde, tecnologia, indicação e alternativas disponíveis.</span></label>
+            <label class="submission-check-item"><input type="checkbox" data-submission-check><span>Inclua as evidências comparativas, avaliação econômica, impacto orçamentário, referências e bula ou instrução aprovada pela Anvisa, conforme aplicável.</span></label>
+            <label class="submission-check-item"><input type="checkbox" data-submission-check><span>Inclua o texto completo dos estudos científicos referenciados.</span></label>
+            <label class="submission-check-item"><input type="checkbox" data-submission-check><span>Providencie tradução juramentada para português quando necessária para artigos em idiomas diferentes de inglês e espanhol.</span></label>
+          </fieldset>
+          <fieldset class="submission-checklist-group"><legend>Confira compromissos condicionais</legend>
+            <label class="submission-check-item"><input type="checkbox" data-submission-check><span>Quando a orientação se aplicar ao detentor do registro, inclua o termo de compromisso de manutenção do desconto e a declaração de capacidade de entrega.</span></label>
+          </fieldset>
+          <fieldset class="submission-checklist-group"><legend>Protocole pelo canal informado</legend>
+            <label class="submission-check-item"><input type="checkbox" data-submission-check><span>Confira no serviço oficial os formatos aceitos e o limite de tamanho antes de protocolar; a página observada informava 50 MB e citava PDF, HTML, XLS e XLSX.</span></label>
+            <label class="submission-check-item"><input type="checkbox" data-submission-check><span>Use o serviço eletrônico do Ministério da Saúde e guarde o NUP que identifica o processo.</span></label>
+            <label class="submission-check-item"><input type="checkbox" data-submission-check><span>Envie eventual planilha complementar somente conforme o fluxo indicado após obter o NUP; a captura orientava a não encaminhar arquivos avulsos por e-mail.</span></label>
+          </fieldset>
+        </div>
+        <p class="submission-format-note"><strong>Planilhas econômicas:</strong> a captura também citava formatos XLSM ou TREX para planilhas de avaliação econômica e envio complementar após o NUP. Confirme regras, formatos e canal vigentes diretamente no serviço antes de usar.</p>
+        <aside class="lai-howto submission-next" aria-labelledby="submission-next-title">
+          <h4 id="submission-next-title">Depois de protocolar</h4>
+          <p>A proposta passa pelas etapas do fluxo de incorporação: análise, apreciação inicial, consulta pública, recomendação final e decisão do Ministério da Saúde.</p>
+          <div class="actions">
+            <button class="btn" type="button" data-submission-view="fluxo">Ver as etapas do fluxo</button>
+            <button class="btn" type="button" data-submission-view="tecnologias">Acompanhar demandas</button>
+            <button class="btn" type="button" data-submission-view="vigentes">Consultas abertas</button>
+          </div>
+        </aside>
+      </section>
+      <section id="numbers-dashboard" class="numbers-dashboard" aria-labelledby="numbers-dashboard-title" hidden>
+        <div class="special-view-heading"><div><p class="eyebrow">Indicadores do painel</p><h3 id="numbers-dashboard-title">A Conitec em números</h3></div><p id="numbers-dashboard-note">Tabelas exportadas do painel público Conitec em Números em 11/12/2026. Não é atualização em tempo real.</p></div>
+        <div id="numbers-dashboard-body" aria-busy="true"><p>Carregando indicadores…</p></div>
+      </section>
+      <section id="consultation-browser" class="consultation-browser" aria-labelledby="consultation-browser-title" hidden>
+        <div class="special-view-heading"><div><p class="eyebrow">Participação social</p><h3 id="consultation-browser-title">Encontre uma consulta pública</h3></div><p id="consultation-browser-note"></p></div>
+        <form id="consultation-browser-form" class="consultation-filters" role="search" aria-label="Filtrar consultas públicas">
+          <div class="consultation-filter consultation-filter-text">
+            <label for="cb-query">Tema, tecnologia ou número</label>
+            <input id="cb-query" type="search" autocomplete="off" placeholder="Ex.: insulina, câncer de mama, 76/2026">
+          </div>
+          <div class="consultation-filter">
+            <label for="cb-status">Situação</label>
+            <select id="cb-status"><option value="">Todas</option><option value="abertas">Abertas</option><option value="encerradas">Encerradas</option></select>
+          </div>
+          <div class="consultation-filter">
+            <label for="cb-year">Ano</label>
+            <select id="cb-year"><option value="">Todos os anos</option></select>
+          </div>
+          <div class="consultation-filter">
+            <label for="cb-topic">Tema da saúde</label>
+            <select id="cb-topic" aria-describedby="cb-topic-help"><option value="">Todos os temas</option></select>
+          </div>
+          <div class="consultation-filter">
+            <label for="cb-sort">Ordenar por</label>
+            <select id="cb-sort"><option value="recentes">Mais recentes</option><option value="prazo">Prazo mais próximo</option><option value="contribuicoes">Mais contribuições</option></select>
+          </div>
+          <button id="cb-clear" class="btn" type="button">Limpar filtros</button>
+        </form>
+        <p id="cb-topic-help" class="consultation-filter-help">O tema vem da demanda ligada pelo nome da tecnologia e só existe para parte das consultas.</p>
+        <p id="cb-count" class="consultation-browser-count" role="status" aria-live="polite"></p>
+        <ul id="cb-list" class="consultation-grid"></ul>
+        <button id="cb-more" class="button button-secondary" type="button" hidden>Mostrar mais consultas</button>
+      </section>
+      <section id="consultation-deadlines" class="consultation-deadlines" aria-labelledby="consultation-deadlines-title" hidden>
+        <div class="special-view-heading"><div><p class="eyebrow">Painel de prazos</p><h3 id="consultation-deadlines-title">Consultas vigentes e encerramentos</h3></div><p id="consultation-deadlines-note"></p></div>
+        <div id="consultation-deadline-list" class="consultation-deadline-list"></div>
+      </section>
+      <article id="record-detail" class="record-detail" aria-labelledby="results-title" hidden></article>
+      <article id="page-detail" class="page-detail" aria-labelledby="results-title" hidden>
+        <a class="detail-back" href="#secao=mapa">Voltar ao Mapa do site</a>
+        <div id="page-detail-meta" class="detail-meta"></div>
+        <div id="page-detail-note" class="page-detail-note"></div>
+        <div class="page-detail-source"><a id="page-detail-official" href="" target="_blank" rel="noopener noreferrer">Abrir esta página na fonte oficial <span class="visually-hidden">(abre em nova aba)</span></a></div>
+        <section class="page-related" aria-labelledby="page-related-title">
+          <h3 id="page-related-title">Conteúdo local associado</h3>
+          <p id="page-related-status" role="status" aria-live="polite"></p>
+          <form id="page-related-form" role="search" aria-label="Pesquisar no conteúdo associado a esta página">
+            <label for="page-related-search">Filtrar por título, tipo ou conteúdo</label>
+            <div class="page-related-search-row"><input id="page-related-search" type="search" autocomplete="off" placeholder="Ex.: relatório, medicamento, reunião"><button class="button button-secondary" type="button" id="clear-page-related-search">Limpar</button></div>
+          </form>
+          <ol id="page-related-results" class="page-related-results"></ol>
+          <button id="page-related-more" class="button button-secondary" type="button" hidden>Mostrar mais conteúdo associado</button>
+        </section>
+      </article>
+      <section id="project-dashboard" class="project-dashboard" aria-labelledby="dashboard-title" hidden>
+        <div class="dashboard-intro"><p class="eyebrow">Relatório de andamento</p><h3 id="dashboard-title">Onde estamos e para onde vamos</h3><p id="dashboard-updated"></p><p id="dashboard-policy"></p><p><a href="../relatorio-andamento-conitec.md" download>Baixar relatório do projeto (Markdown)</a></p></div>
+        <div id="dashboard-metrics" class="dashboard-metrics" role="group" aria-label="Resumo do inventário"></div>
+        <section class="dashboard-catalog" aria-labelledby="dashboard-catalog-title"><h4 id="dashboard-catalog-title">Acervos com mais registros</h4><p>Selecione um tipo para abrir o catálogo já filtrado.</p><div id="dashboard-top-types" class="dashboard-top-types"></div></section>
+        <div class="dashboard-columns">
+          <section aria-labelledby="dashboard-milestones-title"><h4 id="dashboard-milestones-title">Frentes de trabalho</h4><div id="dashboard-milestones" class="dashboard-milestones"></div></section>
+          <aside class="dashboard-sidepanel" aria-labelledby="dashboard-tasks-title" tabindex="0"><h4 id="dashboard-tasks-title">Tarefas do projeto</h4><div id="dashboard-tasks" class="dashboard-tasks"></div><h4 id="dashboard-next-title">Próximos passos</h4><ol id="dashboard-next" class="dashboard-next"></ol></aside>
+        </div>
+        <section class="dashboard-plan" aria-labelledby="dashboard-plan-title"><h4 id="dashboard-plan-title">Plano de evolução</h4><ol id="dashboard-plan" class="dashboard-plan-list"></ol></section>
+      </section>
+      <ol id="search-results" class="results-list" aria-describedby="result-count" hidden></ol>
+      <button id="load-more" class="button button-secondary" type="button" hidden>Mostrar mais resultados</button>
+      <p id="empty-state" class="empty-state" hidden>Nenhum resultado encontrado. Tente outro termo ou altere os filtros.</p>
+      <p id="loading-state" class="loading-state" role="status">Carregando o índice local…</p>
+    </section>
+
+    <section class="source-note" aria-labelledby="source-title">
+      <h2 id="source-title">Sobre os dados desta página</h2>
+      <p>Esta aplicação organiza localmente informações e documentos públicos da CONITEC. Os dados mostram a data da captura e podem não refletir atualizações posteriores; confirme prazos, versões e decisões na fonte oficial. Esta página não envia dados nem altera o portal oficial.</p>
+      <a href="https://www.gov.br/conitec/pt-br/" target="_blank" rel="noopener noreferrer">Acessar o portal oficial da CONITEC<span class="visually-hidden"> (abre em nova aba)</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="rodape" tabindex="-1"><p>CONITEC · Acervo local de informações públicas · Versão não oficial</p><a href="#conteudo">Voltar ao início da página</a></footer>
+</body>
+</html>

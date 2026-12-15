@@ -1,0 +1,111 @@
+{
+  "observed_on": "2026-12-11",
+  "source_page": "https://www.gov.br/conitec/pt-br/assuntos/conitec-em-numeros-1",
+  "report_url": "https://datastudio.google.com/embed/reporting/afb9eff6-9786-4172-a4f0-a403580ff5f6/page/PzCbB",
+  "export_method": "Painel interativo > menu do gráfico > Exportar gráfico > Exportar dados > CSV; downloads públicos somente leitura",
+  "files": [
+    {
+      "file": "demandas_por_tipo.csv",
+      "title": "Distribuição das demandas por tipo de tecnologia",
+      "bytes": 80,
+      "sha256": "a38f0a41e6829b3874fa0c44779deacb69769e877260c396f6d65b515248dbed",
+      "rows": 3,
+      "columns": [
+        "Tipo de Tecnologia",
+        "Record Count"
+      ]
+    },
+    {
+      "file": "demandas_por_origem_por_ano.csv",
+      "title": "Demandas por origem e ano",
+      "bytes": 432,
+      "sha256": "0a413bdc33256931379bcba239c5650978d089c5de266761d0dfad6f73c9d755",
+      "rows": 24,
+      "columns": [
+        "Ano",
+        "Origem",
+        "Record Count"
+      ]
+    },
+    {
+      "file": "decisoes_por_status.csv",
+      "title": "Recomendações por status de decisão",
+      "bytes": 245,
+      "sha256": "4ca061c8438a9942a3c43057b2406b6c10720354542eb55b3fe92904e8639091",
+      "rows": 4,
+      "columns": [
+        "Status",
+        "Total"
+      ]
+    },
+    {
+      "file": "recomendacoes_por_tipo.csv",
+      "title": "Recomendações por tipo de tecnologia",
+      "bytes": 71,
+      "sha256": "14a7e855e0c945ef1350c9f89ab24fb1ff6862048d972448298ca7f0c22f42f1",
+      "rows": 3,
+      "columns": [
+        "Tipo de Tecnologia",
+        "Total"
+      ]
+    },
+    {
+      "file": "recomendacoes_por_ano_e_status.csv",
+      "title": "Recomendações por ano e status",
+      "bytes": 2858,
+      "sha256": "c163b8d835733e25db47bdab919d8d694305f0bede6c147f068641c01f42fbcb",
+      "rows": 45,
+      "columns": [
+        "Ano",
+        "Status",
+        "Total"
+      ]
+    },
+    {
+      "file": "consultas_publicas_por_ano.csv",
+      "title": "Consultas Públicas por ano",
+      "bytes": 420,
+      "sha256": "7f876fe05c86dc8c94e03479f4c625dbb5e981d4b65e1d7d1b23fec84cf03f23",
+      "rows": 15,
+      "columns": [
+        "Ano",
+        "Realizadas",
+        "Técnico",
+        "Opinião",
+        "Total"
+      ]
+    },
+    {
+      "file": "consultas_publicas_por_tecnologia.csv",
+      "title": "Contribuições por Consulta Pública e tecnologia",
+      "bytes": 95924,
+      "sha256": "2e21577682d240b79409c0ba2bf962f8d28182716c8c2c6866990ab9437691d0",
+      "rows": 1084,
+      "columns": [
+        "Nº",
+        "Tecnologia",
+        "Técnico",
+        "Opinião",
+        "Total"
+      ]
+    },
+    {
+      "file": "perspectiva_do_paciente_por_ano.csv",
+      "title": "Perspectiva do Paciente por ano",
+      "bytes": 168,
+      "sha256": "900ca938ec37589e2371532c3e42dbd1e85e3e035848019a0bcabb760d764e68",
+      "rows": 7,
+      "columns": [
+        "Ano",
+        "Chamadas Públicas",
+        "Inscrições",
+        "Participações"
+      ]
+    }
+  ],
+  "reconciliation": "reconciliacao-consultas.json",
+  "chart_data_exports": 8,
+  "underlying_microdata_exported": false,
+  "consultation_rows_joined_by_exact_year_number": 1076,
+  "consultation_rows_without_archive_key": 8
+}
