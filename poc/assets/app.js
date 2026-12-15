@@ -27,6 +27,8 @@ const viewTypes = {
   ats: ["Área temática", "Página ATS", "Pergunta e resposta ATS", "Documento ATS", "Link relacionado à ATS"],
   protocolos: ["PCDT", "Documento PCDT", "Diretriz brasileira", "DDT", "Protocolo de uso", "Medicamento/CID", "PCDT em elaboração"],
   monitoramento: ["Monitoramento"],
+  diretrizes: ["PCDT", "DDT", "Diretriz brasileira", "Protocolo de uso"],
+  legislacao: ["Legislação"],
   recomendacoes: ["Recomendação"],
   numeros: ["Painel público", "Indicador do painel", "Consulta listada no painel"],
   documentos: ["Documento", "Documento PCDT", "Documento ATS", "Vídeo", "Imagem"],
@@ -38,7 +40,10 @@ const viewTypes = {
   submissao: ["Submissão"]
 };
 const yearFacetViews = new Set(["vigentes", "noticias", "consultas", "tecnologias", "recomendacoes", "reunioes"]);
-const typeFacetViews = new Set(["institucional", "protocolos", "documentos"]);
+const typeFacetViews = new Set(["institucional", "protocolos", "documentos", "diretrizes"]);
+// Ordenação escolhida pela pessoa (sugestão: buscar relatórios por ano ou em ordem alfabética, como no site antigo).
+const sortableViews = new Set(["recomendacoes", "documentos", "diretrizes", "legislacao", "tecnologias", "noticias", "reunioes", "protocolos", "ats", "monitoramento"]);
+const defaultSort = { diretrizes: "az", legislacao: "recentes" };
 const viewContent = {
   institucional: { eyebrow: "Guia institucional", title: "Entenda a atuação da Comissão", copy: "Encontre páginas institucionais, legislação, marcos do processo e links de áreas temáticas. Rotas restritas e capturas parciais aparecem identificadas na ficha.", searches: ["legislação", "Reuniões da Conitec", "Perguntas Frequentes"] },
   fluxo: { eyebrow: "Etapas de incorporação", title: "Como uma tecnologia é avaliada para o SUS", copy: "Acompanhe as dez etapas descritas no infográfico público da CONITEC, com os responsáveis e as ações indicadas em cada fase.", searches: ["consulta pública", "recomendação final", "decisão de incorporação"] },
@@ -49,6 +54,8 @@ const viewContent = {
   tecnologias: { eyebrow: "Acompanhamento", title: "Tecnologias avaliadas e demandadas", copy: "Explore tecnologias, indicações e registros dos painéis. Métricas dinâmicas são identificadas como observações datadas.", searches: ["medicamento", "tecnologia demandada", "oncologia"] },
   ats: { eyebrow: "Avaliação de tecnologias", title: "Áreas, documentos e referências de ATS", copy: "Acesse os 15 destinos oficiais e pesquise relatórios, recomendações e documentos. Perguntas e respostas sobre tecnologias também podem ser pesquisadas por condição, medicamento ou tema; a ficha mantém o texto da captura e o link para conferência na fonte oficial.", searches: ["Perguntas e Respostas sobre Tecnologias em Saúde", "abemaciclibe câncer de mama", "avaliação de tecnologias", "recomendações", "diretrizes metodológicas"] },
   protocolos: { eyebrow: "Cuidado e diretrizes", title: "Protocolos, condições e medicamentos", copy: "Cruze PCDT, diretrizes, CID e medicamentos. As fichas relacionadas ajudam a navegar entre a condição clínica e os documentos oficiais.", searches: ["CID E10", "PCDT", "medicamento"] },
+  diretrizes: { eyebrow: "Biblioteca", title: "Biblioteca de diretrizes", copy: "Todos os PCDT, Diretrizes Diagnósticas e Terapêuticas (DDT), Diretrizes Brasileiras e Protocolos de Uso em ordem alfabética, com índice por letra e filtro por tipo. Cada ficha leva ao documento.", searches: ["diabetes", "câncer", "hepatite"] },
+  legislacao: { eyebrow: "Base legal", title: "Legislação da CONITEC", copy: "Leis, decretos e portarias que criam e regulam a CONITEC e a incorporação de tecnologias no SUS, do mais recente para o mais antigo. Cada item leva ao texto oficial.", searches: ["Lei 12.401", "decreto", "portaria"] },
   monitoramento: { eyebrow: "Evidências e segurança", title: "Alertas e monitoramento de tecnologias", copy: "Localize alertas, informes, materiais metodológicos e observações do monitoramento. Dados de painéis são fotografias datadas, não atualização em tempo real.", searches: ["alerta", "CEAF", "monitoramento"] },
   recomendacoes: { eyebrow: "Decisões públicas", title: "Recomendações, decisões e relatórios", copy: "Pesquise recomendações por tecnologia e navegue entre relatórios e decisões relacionadas. As planilhas e observações ao vivo permanecem identificadas por versão.", searches: ["recomendação", "incorporação", "relatório para a sociedade"] },
   numeros: { eyebrow: "Indicadores agregados", title: "Números e participação nas avaliações", copy: "Veja indicadores agregados e registros exportados dos painéis, com a data e os limites de cada observação explícitos.", searches: ["contribuições", "demandas", "participação"] },
@@ -66,6 +73,8 @@ function setView(view, options = {}) {
   if (state.detailId) clearDetailRoute();
   if (state.pageId) clearPageRoute();
   if (view !== state.view) { state.recommendationDecision = ""; state.recommendationMS = ""; state.recommendationType = ""; state.meetingMaterial = ""; state.technologyStatus = ""; state.technologyKind = ""; state.technologyTopic = ""; state.pcdtStatus = ""; $("#technology-status-filter").value = ""; $("#technology-kind-filter").value = ""; $("#technology-topic-filter").value = ""; $("#ceaf-scenario").value = "padrao"; state.documentFormat = ""; state.documentAvailability = ""; $("#document-format-filter").value = ""; $("#document-availability-filter").value = ""; }
+  // Filtros de tipo e ano pertencem à seção: ao trocar de seção, voltam a "Todos" (senão a nova seção abre vazia).
+  if (view !== state.view) { state.sort = ""; $("#type-filter").value = ""; $("#year-filter").value = ""; }
   state.view = view;
   state.shown = 20;
   document.querySelectorAll("[data-view]:not(body)").forEach((button) => {
@@ -88,6 +97,8 @@ function setView(view, options = {}) {
     ats: ["Avaliação de tecnologias", "Avaliação de Tecnologias em Saúde"],
     protocolos: ["Protocolos e CID", "Protocolos, diretrizes e medicamentos"],
     monitoramento: ["Horizonte tecnológico", "Monitoramento de tecnologias"],
+    diretrizes: ["Biblioteca", "Biblioteca de diretrizes"],
+    legislacao: ["Base legal", "Legislação da CONITEC"],
     recomendacoes: ["Decisões e recomendações", "Recomendações da CONITEC"],
     numeros: ["Indicadores agregados", "Conitec em Números"],
     documentos: ["Biblioteca documental", "Documentos e arquivos"],
@@ -764,9 +775,9 @@ function populateSiteMapAreas() {
 // Mapa do site: primeiro as páginas desta versão, depois o inventário do portal oficial.
 const localSiteMap = [
   ["Acompanhar tecnologias", [["inicio", "Início", "Busca e acompanhamento de uma consulta do início à decisão."], ["tecnologias", "Tecnologias demandadas", "Pedidos de avaliação e sua situação."], ["vigentes", "Consultas abertas", "Consultas com prazo em andamento."], ["consultas", "Consultas públicas", "Histórico de consultas encerradas."], ["recomendacoes", "Recomendações", "Relatórios e decisões do Ministério."], ["monitoramento", "Monitoramento", "Alertas e informes sobre tecnologias novas."]]],
-  ["Protocolos e estudos", [["protocolos", "PCDT e diretrizes", "Protocolos clínicos, diretrizes e medicamentos por CID."], ["ats", "Avaliação de tecnologias", "Estudos e perguntas e respostas da área de ATS."], ["documentos", "Documentos", "Relatórios, PDFs, vídeos e imagens."], ["conteudo", "Centrais de conteúdo", "Diretrizes metodológicas, artigos e vídeos."], ["glossario", "Glossário", "Termos usados pela Conitec."]]],
+  ["Protocolos e estudos", [["protocolos", "PCDT e diretrizes", "Protocolos clínicos, diretrizes e medicamentos por CID."], ["diretrizes", "Biblioteca de diretrizes", "PCDT, DDT, diretrizes brasileiras e protocolos de uso de A a Z."], ["ats", "Avaliação de tecnologias", "Estudos e perguntas e respostas da área de ATS."], ["documentos", "Documentos", "Relatórios, PDFs, vídeos e imagens."], ["conteudo", "Centrais de conteúdo", "Diretrizes metodológicas, artigos e vídeos."], ["glossario", "Glossário", "Termos usados pela Conitec."]]],
   ["Participar e propor", [["participacao", "Participação social", "Formas de participar e relatórios para a sociedade."], ["submissao", "Submeter proposta", "Lista de conferência para proponentes."], ["fluxo", "Fluxo de incorporação", "As dez etapas, da proposta à decisão."], ["reunioes", "Reuniões", "Pautas, atas e gravações."]]],
-  ["Sobre a Conitec", [["institucional", "Institucional", "O que é a Conitec, canais e legislação."], ["numeros", "Conitec em números", "Indicadores e tabelas para baixar."], ["noticias", "Notícias", "Publicações do portal."], ["acesso", "Acesso à informação", "Transparência e como pedir informação."], ["catalogo", "Catálogo completo", "Todo o acervo local em uma lista."], ["andamento", "Andamento do projeto", "O que já foi feito nesta versão."]]]
+  ["Sobre a Conitec", [["institucional", "Institucional", "O que é a Conitec, canais e legislação."], ["legislacao", "Legislação", "Leis, decretos e portarias que regem a Conitec."], ["numeros", "Conitec em números", "Indicadores e tabelas para baixar."], ["noticias", "Notícias", "Publicações do portal."], ["acesso", "Acesso à informação", "Transparência e como pedir informação."], ["catalogo", "Catálogo completo", "Todo o acervo local em uma lista."], ["andamento", "Andamento do projeto", "O que já foi feito nesta versão."]]]
 ];
 
 function renderLocalSiteMap() {
@@ -875,7 +886,7 @@ function renderSectionFacets() {
       makeButton(year, count, state.year === year, { facetYear: year });
     }
   } else {
-    $("#section-facets-title").textContent = state.view === "protocolos" ? "Navegue por tipo de diretriz" : state.view === "institucional" ? "Explore as áreas e recursos" : "Filtre os documentos por formato";
+    $("#section-facets-title").textContent = state.view === "protocolos" || state.view === "diretrizes" ? "Navegue por tipo de diretriz" : state.view === "institucional" ? "Explore as áreas e recursos" : "Filtre os documentos por formato";
     $("#section-facets-help").textContent = "Selecione um tipo de conteúdo. As contagens representam os registros disponíveis nesta seção.";
     const counts = new Map();
     for (const record of sectionRecords) counts.set(record.type, (counts.get(record.type) || 0) + 1);
@@ -3249,6 +3260,72 @@ function renderGroupedResults(list, explanationQuery) {
   return true;
 }
 
+function displayTitle(record) {
+  const title = String(record.title || "").trim();
+  return /^\d{2}\/\d{2}\/\d{4}/.test(title) && record.detail ? String(record.detail) : title;
+}
+
+function currentSortOrder() {
+  return sortableViews.has(state.view) ? (state.sort || defaultSort[state.view] || "") : "";
+}
+
+function applySortOrder() {
+  const order = currentSortOrder();
+  if (!order) return;
+  const collator = new Intl.Collator("pt-BR", { sensitivity: "base", numeric: true });
+  const byTitle = (a, b) => collator.compare(displayTitle(a), displayTitle(b));
+  const byDate = (a, b) => recordDateKey(a).localeCompare(recordDateKey(b));
+  if (order === "az") state.hits.sort(byTitle);
+  else if (order === "za") state.hits.sort((a, b) => byTitle(b, a));
+  else if (order === "recentes") state.hits.sort((a, b) => byDate(b, a) || byTitle(a, b));
+  else if (order === "antigos") state.hits.sort((a, b) => (recordDateKey(a) ? 0 : 1) - (recordDateKey(b) ? 0 : 1) || byDate(a, b) || byTitle(a, b));
+}
+
+function syncSortControl(grouped) {
+  const box = $("#result-sort"); if (!box) return;
+  const visible = sortableViews.has(state.view) && !grouped && !state.detailId && state.hits.length > 1;
+  box.hidden = !visible;
+  if (visible) $("#sort-order").value = currentSortOrder();
+}
+
+function firstLetter(record) {
+  const letter = displayTitle(record).normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().charAt(0).toUpperCase();
+  return /[A-Z]/.test(letter) ? letter : "#";
+}
+
+// Biblioteca de diretrizes em ordem alfabética: índice por letra que leva ao primeiro título de cada letra.
+function renderLetterIndex(list) {
+  let nav = $("#library-letters");
+  const active = state.view === "diretrizes" && currentSortOrder() === "az" && !state.detailId && state.hits.length > 1;
+  if (!active) { if (nav) { nav.hidden = true; nav.replaceChildren(); } return; }
+  if (!nav) {
+    nav = document.createElement("nav"); nav.id = "library-letters"; nav.className = "library-letters";
+    nav.setAttribute("aria-label", "Índice alfabético da biblioteca");
+    list.before(nav);
+  }
+  const seen = new Set();
+  [...list.children].forEach((item, index) => {
+    const letter = firstLetter(state.hits[index] || {});
+    if (seen.has(letter)) return;
+    seen.add(letter); item.id = `letra-${letter === "#" ? "outros" : letter}`; item.tabIndex = -1;
+  });
+  const label = document.createElement("p"); label.className = "library-letters-label"; label.textContent = "Ir para a letra:";
+  const letters = document.createElement("ul"); letters.className = "library-letters-list";
+  for (const letter of "ABCDEFGHIJKLMNOPQRSTUVWXYZ") {
+    const li = document.createElement("li");
+    if (seen.has(letter)) {
+      const button = document.createElement("button"); button.type = "button"; button.textContent = letter;
+      button.setAttribute("aria-label", `Ir para os títulos com a letra ${letter}`);
+      button.addEventListener("click", () => { const target = document.getElementById(`letra-${letter}`); target?.scrollIntoView({ block: "start" }); target?.focus({ preventScroll: true }); });
+      li.append(button);
+    } else {
+      const span = document.createElement("span"); span.textContent = letter; span.setAttribute("aria-hidden", "true"); li.append(span);
+    }
+    letters.append(li);
+  }
+  nav.replaceChildren(label, letters); nav.hidden = false;
+}
+
 function resultItem(record, explanationQuery, headingTag = "h3") {
   if (state.view === "tecnologias" && record.type === "Tecnologia demandada") return technologyTile(record);
   if (state.view === "recomendacoes" && record.type === "Recomendação") return recommendationTile(record);
@@ -3320,7 +3397,7 @@ function renderResults() {
   $("#page-detail").hidden = true;
   $("#results-title").hidden = false;
   const list = $("#search-results"); list.replaceChildren();
-  const records = state.hits.slice(0, state.shown);
+  const records = state.hits.slice(0, (state.view === "diretrizes" && currentSortOrder() === "az") || state.view === "legislacao" ? state.hits.length : state.shown);
   const correctionMap = new Map(state.searchCorrections.map(({ from, to }) => [from, to]));
   const explanationQuery = correctionMap.size
     ? normalize(state.query).split(/\s+/).map((word) => correctionMap.get(word) || word).join(" ")
@@ -3329,6 +3406,8 @@ function renderResults() {
   const grouped = Boolean(state.query) && renderGroupedResults(list, explanationQuery);
   if (!grouped && $("#result-groups-nav")) { $("#result-groups-nav").hidden = true; $("#result-groups-nav").replaceChildren(); }
   if (!grouped) for (const record of records) list.append(resultItem(record, explanationQuery));
+  renderLetterIndex(list);
+  syncSortControl(grouped);
   const showing = grouped ? state.hits.length : records.length;
   const dashboardVisible = state.view === "andamento" && !state.query;
   const correctionNote = state.searchCorrections.length
@@ -3910,6 +3989,7 @@ async function runSearch(announce = true) {
   if (state.view === "glossario") {
     state.hits = state.hits.filter((record) => record.type === "Imagem" && record.area === "Glossário CONITEC");
   }
+  applySortOrder();
   $("#search-results").removeAttribute("aria-busy");
   renderResults();
   if (announce && state.query) $("#result-count").setAttribute("role", "status");
@@ -4026,6 +4106,7 @@ $("#clear-search").addEventListener("click", () => {
   $("#search-input").focus();
 });
 $("#load-more").addEventListener("click", () => { state.shown += 20; renderResults(); });
+$("#sort-order")?.addEventListener("change", (event) => { state.sort = event.target.value; state.shown = 20; runSearch(false); });
 $("#site-map-filter").addEventListener("input", () => renderSiteMap());
 $("#site-map-area").addEventListener("change", () => renderSiteMap());
 $("#site-map-status-filter").addEventListener("change", () => renderSiteMap());

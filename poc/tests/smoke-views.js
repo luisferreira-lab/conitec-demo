@@ -6,7 +6,7 @@
 
 const VIEWS = ["inicio", "andamento", "institucional", "mapa", "fluxo", "catalogo", "vigentes", "noticias", "consultas",
   "tecnologias", "ats", "protocolos", "monitoramento", "recomendacoes", "numeros", "documentos", "reunioes",
-  "participacao", "conteudo", "glossario", "acesso", "submissao"];
+  "participacao", "conteudo", "glossario", "acesso", "submissao", "diretrizes", "legislacao"];
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 

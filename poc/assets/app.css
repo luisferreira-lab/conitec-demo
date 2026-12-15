@@ -707,3 +707,21 @@ body.high-contrast .result-group-chip { background: #000 !important; color: #ff0
 body.high-contrast .result-group-heading { border-bottom-color: #fff !important; }
 body.high-contrast .result-group-count, body.high-contrast .result-groups-intro { color: #fff !important; }
 .empty-state { color: #3f4d5a; }
+
+/* Ordenação e índice alfabético da biblioteca */
+.result-sort { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: 0 0 1rem; }
+.result-sort label { font-weight: 600; }
+.result-sort select { min-height: 40px; padding: .35rem .6rem; border: 1px solid #5c6b7a; border-radius: .4rem; background: #fff; color: var(--ink, #172434); font: inherit; max-width: 100%; }
+.result-sort select:focus-visible { outline: 3px solid #c2850c; outline-offset: 2px; }
+.library-letters { margin: 0 0 1.25rem; }
+.library-letters-label { margin: 0 0 .4rem; font-weight: 600; }
+.library-letters-list { display: flex; flex-wrap: wrap; gap: .3rem; list-style: none; margin: 0; padding: 0; }
+.library-letters-list button, .library-letters-list span { display: inline-flex; align-items: center; justify-content: center; min-width: 36px; min-height: 36px; border-radius: .4rem; font-weight: 700; }
+.library-letters-list button { border: 1px solid #1351b4; background: #fff; color: #1351b4; font: inherit; font-weight: 700; cursor: pointer; }
+.library-letters-list button:hover { background: #eef4fd; }
+.library-letters-list button:focus-visible { outline: 3px solid #c2850c; outline-offset: 2px; }
+.library-letters-list span { color: #6b7785; }
+#search-results > li[id^="letra-"] { scroll-margin-top: 1rem; }
+#search-results > li[id^="letra-"]:focus-visible { outline: 3px solid #c2850c; outline-offset: 2px; }
+body.high-contrast .result-sort select, body.high-contrast .library-letters-list button { background: #000 !important; color: #ff0 !important; border-color: #ff0 !important; }
+body.high-contrast .library-letters-list span { color: #fff !important; }
